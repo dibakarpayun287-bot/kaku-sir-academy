@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kaku academy | Kaku Sir Academy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="language-modal" class="lang-modal-overlay">
+        <div class="lang-modal-card">
+            <div class="lang-modal-icon">⚙️</div>
+            <h2>Select Your Language / ভাষা বাছনি কৰক</h2>
+            <p>Please choose a language to continue <br>অনুগ্ৰহ কৰি আগবাঢ়ি যাবলৈ এটা ভাষা বাছক</p>
+            <div class="lang-btn-group">
+                <button class="lang-select-btn btn-en" onclick="setLanguage('en')">English</button>
+                <button class="lang-select-btn btn-as" onclick="setLanguage('as')">অসমীয়া</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="booking-modal" class="booking-modal-overlay" style="display: none;">
+        <div class="booking-modal-card">
+            <div class="close-booking-btn" onclick="closeBookingModal()">&times;</div>
+            <div class="booking-icon">📅</div>
+            <h3 id="booking-modal-title">Book Home Service Slot</h3>
+            <p id="booking-modal-desc">Connect directly with Kaku Sir to lock this home tuition route or batch availability.</p>
+            <div class="booking-action-channels">
+                <a href="https://wa.me/919365763609?text=Hello%20Kaku%20Sir,%20I%20want%20to%20book%20a%20Home%20Tuition%20Service%20slot%20for%20Mathematics." target="_blank" class="channel-btn whatsapp-channel">
+                    <i class="fa-brands fa-whatsapp"></i> Book via WhatsApp
+                </a>
+                <a href="tel:9365763609" class="channel-btn call-channel">
+                    <i class="fa-solid fa-phone"></i> Call Sir Directly
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/919365763609?text=Hello%20Kaku%20Sir,%20I%20have%20a%20query%20regarding%20Maths%20Tuition%20Classes." target="_blank" class="floating-whatsapp-trigger" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with Kaku Sir</span>
+    </a>
+
+    <nav class="premium-nav">
+        <div class="nav-wrapper">
+            <div class="brand-identity">
+                <div class="brand-logo-glow">∑</div>
+                <span>Maths<span class="brand-bold">kaku sir</span></span>
+            </div>
+            
+            <div class="nav-right-controls">
+                <select id="nav-lang-picker" onchange="setLanguage(this.value)" class="lang-dropdown-select">
+                    <option value="en">English</option>
+                    <option value="as">অসমীয়া</option>
+                </select>
+                <a href="#contact-section" class="admin-gate-btn" id="nav-sir-portal"><i class="fa-solid fa-phone"></i> Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero-container">
+        <div class="hero-overlay-grid"></div>
+        <div class="hero-inner">
+            <div class="status-pill" id="hero-pill"><span class="pulse-dot"></span> Smart Matrix Active</div>
+            <h1 id="hero-title">Kaku Sir's <br><span class="clip-gradient">Maths Academy</span></h1>
+            <p id="hero-desc">Access structured mathematical documentation, batch schedules, and specialized premium home-tuition service allocations.</p>
+        </div>
+    </header>
+
+    <main class="workspace-layout" id="dashboard">
+        
+        <section class="workspace-card dashboard-card">
+            <div class="workspace-card-header">
+                <div class="header-meta">
+                    <span class="section-tag" id="section-tag-academic">Tuition Infrastructure</span>
+                    <h2 class="card-main-title" id="section-title-academic"><i class="fa-solid fa-network-wired text-cyan"></i> Batch Console</h2>
+                </div>
+                
+                <div class="batch-toggle-container">
+                    <button class="toggle-btn active" id="tab-c9" onclick="switchControlView('class9')">Class 9th</button>
+                    <button class="toggle-btn" id="tab-c10" onclick="switchControlView('class10')">Class 10th</button>
+                    <button class="toggle-btn" id="tab-home" onclick="switchControlView('home')">Home Service</button>
+                </div>
+            </div>
+
+            <div class="resource-panel-wrapper">
+                <div class="panel-subheader">
+                    <h3 id="current-view-heading">Loading Active Framework...</h3>
+                    <button class="sync-action-btn" onclick="refreshCurrentResources()" id="btn-sync-live"><i class="fa-solid fa-rotate"></i> Sync</button>
+                </div>
+                <div id="dynamic-resource-grid" class="resource-cards-grid">
+                    </div>
+            </div>
+        </section>
+
+        <section id="notices" class="workspace-card">
+            <div class="workspace-card-header">
+                <div class="header-meta">
+                    <span class="section-tag-alert" id="section-tag-broadcast">Broadcast Feed</span>
+                    <h2 class="card-main-title" id="section-title-broadcast"><i class="fa-solid fa-bolt text-amber"></i> Announcements</h2>
+                </div>
+            </div>
+            <div class="notice-terminal-wrapper">
+                <div id="notice-status-box" class="terminal-node">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span class="terminal-title">kaku_sir_node</span>
+                    </div>
+                    <div class="terminal-body">
+                        <p id="notice-text" class="terminal-text">Initializing sync handshake...</p>
+                        <span id="notice-date" class="terminal-timestamp"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-section" class="workspace-card contact-card-panel">
+            <div class="workspace-card-header">
+                <div class="header-meta">
+                    <span class="section-tag" id="section-tag-contact">Direct Information</span>
+                    <h2 class="card-main-title" id="section-title-contact"><i class="fa-solid fa-address-card text-cyan"></i> Contact Kaku Sir</h2>
+                </div>
+            </div>
+            
+            <div class="contact-grid-wrapper">
+                <div class="contact-info-node">
+                    <div class="contact-icon-sphere"><i class="fa-solid fa-phone-volume"></i></div>
+                    <div class="contact-details">
+                        <h4 id="contact-phone-label">Call Directly</h4>
+                        <a href="tel:9365763609" class="phone-link-btn">9365763609</a>
+                    </div>
+                </div>
+                
+                <div class="contact-info-node">
+                    <div class="contact-icon-sphere center-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="contact-details">
+                        <h4 id="contact-address-label">Offline Center Address</h4>
+                        <p class="address-text-highlight">Tamulani, Majuli, Assam</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <p class="copyright-text" id="footer-copy">&copy; 2026 Kaku Sir Academy.</p>
+            <p class="dev-sig" id="footer-dev">Devloped By</p> <span class="sig-highlight">© code with diwakar</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

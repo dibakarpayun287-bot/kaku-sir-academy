@@ -1,0 +1,520 @@
+/* ==========================================================================
+   1. CORE ENGINE & RESPONDING VARIABLES (CARBON DESIGN)
+   ========================================================================== */
+:root {
+    --bg-deep: #060913;
+    --bg-surface: #0d1324;
+    --bg-card: #141b30;
+    --text-pure: #f1f5f9;
+    --text-muted: #64748b;
+    --cyan-glow: #06b6d4;
+    --emerald-glow: #10b981;
+    --amber-glow: #f59e0b;
+    --border-smooth: rgba(255, 255, 255, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-deep);
+    color: var(--text-pure);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. NAVBAR & CONTROLS
+   ========================================================================== */
+.premium-nav {
+    background: rgba(13, 19, 36, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-smooth);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.brand-logo-glow {
+    background: linear-gradient(135deg, var(--cyan-glow), var(--emerald-glow));
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--bg-deep);
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
+}
+
+.brand-bold {
+    font-weight: 800;
+    background: linear-gradient(to right, #ffffff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lang-dropdown-select {
+    background: #141b30;
+    color: var(--cyan-glow);
+    border: 1px solid var(--border-smooth);
+    padding: 0.35rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    outline: none;
+}
+
+.admin-gate-btn {
+    border: 1px solid var(--border-smooth);
+    background: rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.3);
+    color: var(--cyan-glow);
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* ==========================================================================
+   3. HERO AREA
+   ========================================================================== */
+.hero-container {
+    position: relative;
+    text-align: center;
+    padding: 3.5rem 1rem 2.5rem 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hero-overlay-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(circle at center, white, transparent 80%);
+    z-index: -1;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(16, 185, 129, 0.06);
+    color: var(--emerald-glow);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    padding: 0.3rem 0.75rem;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--emerald-glow);
+    border-radius: 50%;
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; }
+}
+
+.hero-container h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-top: 1rem;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.clip-gradient {
+    background: linear-gradient(to right, var(--cyan-glow), var(--emerald-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-container p {
+    color: var(--text-muted);
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   4. LAYOUT WORKSPACE & TABS
+   ========================================================================== */
+.workspace-layout {
+    max-width: 1140px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1rem 3rem 1rem;
+    flex: 1;
+}
+
+.workspace-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-smooth);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.workspace-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-smooth);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.section-tag { font-size: 0.7rem; color: var(--cyan-glow); font-weight: 700; text-transform: uppercase; }
+.section-tag-alert { font-size: 0.7rem; color: var(--amber-glow); font-weight: 700; text-transform: uppercase; }
+
+.card-main-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.batch-toggle-container {
+    background-color: var(--bg-deep);
+    padding: 0.25rem;
+    border-radius: 8px;
+    display: flex;
+    border: 1px solid var(--border-smooth);
+    width: 100%;
+}
+
+.toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 0.5rem 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+}
+
+.toggle-btn.active {
+    background-color: var(--bg-card);
+    color: var(--cyan-glow);
+    border: 1px solid var(--border-smooth);
+}
+
+.panel-subheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.panel-subheader h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+}
+
+.sync-action-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-smooth);
+    color: var(--text-pure);
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* ==========================================================================
+   5. INTERACTIVE INJECTED MATRIC CARDS & DYNAMIC BOOKING BUTTON
+   ========================================================================== */
+.resource-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.node-item-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-smooth);
+    padding: 1.25rem;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+/* Action button inside cards */
+.card-booking-action-btn {
+    width: 100%;
+    margin-top: 1rem;
+    background: linear-gradient(135deg, #06b6d4, #10b981);
+    color: #060913;
+    border: none;
+    padding: 0.6rem;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: transform 0.2s;
+}
+
+.card-booking-action-btn:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================================================
+   6. TERMINAL SYSTEM
+   ========================================================================== */
+.terminal-node {
+    background-color: #020408;
+    border: 1px solid var(--border-smooth);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.terminal-header {
+    background-color: #0b0f19;
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-bottom: 1px solid var(--border-smooth);
+}
+
+.terminal-dot { width: 8px; height: 8px; border-radius: 50%; }
+.terminal-dot.red { background-color: #ef4444; }
+.terminal-dot.yellow { background-color: #eab308; }
+.terminal-dot.green { background-color: #22c55e; }
+
+.terminal-title { font-family: monospace; font-size: 0.7rem; color: var(--text-muted); margin-left: 0.3rem; }
+.terminal-body { padding: 1rem; font-family: monospace; font-size: 0.85rem; }
+.terminal-text { color: #cbd5e1; line-height: 1.4; }
+.terminal-timestamp { display: block; margin-top: 0.75rem; font-size: 0.7rem; color: #475569; }
+
+/* ==========================================================================
+   7. FLOATING WHATSAPP ENGINE FOR MOBILE
+   ========================================================================== */
+.floating-whatsapp-trigger {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.floating-whatsapp-trigger:active {
+    transform: scale(0.9);
+}
+
+.whatsapp-tooltip {
+    position: absolute;
+    right: 70px;
+    background: #141b30;
+    border: 1px solid var(--border-smooth);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .floating-whatsapp-trigger:hover .whatsapp-tooltip { opacity: 1; }
+    .floating-whatsapp-trigger:hover { transform: translateY(-4px); }
+}
+
+/* ==========================================================================
+   8. NEW DOCKABLE BOOKING MODAL
+   ========================================================================== */
+.booking-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 6, 12, 0.85);
+    backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.booking-modal-card {
+    background: #0d1324;
+    border: 1px solid var(--border-smooth);
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+}
+
+.close-booking-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.booking-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+.booking-modal-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-pure); }
+.booking-modal-card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; margin-bottom: 1.5rem; }
+
+.booking-action-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.channel-btn {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.whatsapp-channel { background-color: #25d366; color: white; }
+.call-channel { background-color: rgba(6, 182, 212, 0.1); border: 1px solid var(--cyan-glow); color: var(--cyan-glow); }
+
+/* ==========================================================================
+   9. LANG POPUP & CONTACTS
+   ========================================================================== */
+.contact-grid-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.contact-info-node {
+    background: var(--bg-card);
+    border: 1px solid var(--border-smooth);
+    padding: 1.25rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact-icon-sphere {
+    width: 45px;
+    height: 45px;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 50%;
+    color: var(--cyan-glow);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-icon-sphere.center-icon { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.2); color: var(--amber-glow); }
+.contact-details h4 { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.25rem; }
+.phone-link-btn { font-size: 1.3rem; font-weight: 800; color: var(--emerald-glow); text-decoration: none; }
+.address-text-highlight { font-size: 1.05rem; font-weight: 700; color: var(--text-pure); }
+
+.lang-modal-overlay { position: fixed; inset: 0; background: rgba(4, 6, 12, 0.94); backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; z-index: 9999; }
+.lang-modal-card { background: #0d1324; border: 1px solid var(--border-smooth); padding: 2rem 1.25rem; border-radius: 16px; text-align: center; width: 88%; max-width: 420px; }
+.lang-modal-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.lang-modal-card h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+.lang-modal-card p { color: var(--text-muted); font-size: 0.8rem; line-height: 1.4; margin-bottom: 1.5rem; }
+.lang-btn-group { display: flex; gap: 0.75rem; }
+.lang-select-btn { flex: 1; padding: 0.75rem; border: 1px solid var(--border-smooth); border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.btn-en { background: rgba(255, 255, 255, 0.02); color: white; }
+.btn-as { background: linear-gradient(135deg, var(--cyan-glow), var(--emerald-glow)); color: #060913; border: none; }
+
+.app-footer { background-color: #03050a; border-top: 1px solid var(--border-smooth); padding: 1.5rem 0; margin-top: auto; }
+.footer-inner { max-width: 1140px; margin: 0 auto; padding: 0 1rem; display: flex; flex-direction: column; text-align: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+.sig-highlight { color: var(--cyan-glow); font-weight: 600; }
+
+/* ==========================================================================
+   10. DESKTOP RESPONSIVE RESPOND
+   ========================================================================== */
+@media (min-width: 768px) {
+    .nav-wrapper { padding: 0.85rem 2rem; }
+    .hero-container { padding: 5rem 2rem 3.5rem 2rem; font-size: 3.2rem; }
+    .workspace-layout { padding: 0 2rem 4rem 2rem; }
+    .workspace-card { padding: 2rem; margin-bottom: 2rem; }
+    .workspace-card-header { flex-direction: row; justify-content: space-between; align-items: center; }
+    .batch-toggle-container { width: auto; }
+    .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+}
